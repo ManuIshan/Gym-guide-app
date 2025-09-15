@@ -1,0 +1,27 @@
+{% extends 'trainer/homeindex.html' %}
+{% block body %}
+    <form action="/myapp/trainer_add_session_post/" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table class="table table-bordered table-hover table-striped">
+            <tr>
+                <th>Title</th>
+                <td><input type="text" name="ses" class="form-control" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed."> </td>
+            </tr>
+
+            <tr>
+                <th>video</th>
+                <td><input type="file" name="vid" required class="form-control"></td>
+            </tr>
+            <tr>
+                <td>About</td>
+                <td><input type="text" name="abt" required class="form-control"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+{% endblock %}

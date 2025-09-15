@@ -1,0 +1,81 @@
+{% extends "admin/homeindex.html" %}
+
+{% block body %}
+<body>
+<form action="/myapp/admin_addtrainerpost/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+    {% csrf_token %}
+  <table class="table table-bordered">
+    <tr>
+      <th width="133">Name</th>
+      <td width="142">
+        <input type="text" name="textfield" id="textfield" class="form-control" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed for name" />
+      </td>
+    </tr>
+
+    <tr>
+      <th>Phone</th>
+      <td>
+        <input type="text" name="textfield2" id="textfield2" class="form-control" required pattern="[6789][0-9]{9}" title="Please enter a valid 10-digit phone number" />
+      </td>
+    </tr>
+    <tr>
+      <th>Email</th>
+      <td>
+        <input type="email" name="textfield3" id="textfield3" class="form-control" required />
+      </td>
+    </tr>
+    <tr>
+      <th>Qualification</th>
+      <td>
+        <input type="text" name="textfield4" id="textfield4" class="form-control" required pattern="[A-Za-z0-9\s]+" title="Only letters, numbers, and spaces are allowed for qualification" />
+      </td>
+    </tr>
+    <tr>
+      <th height="94">Gender</th>
+      <td>
+        <label>
+          <input type="radio" name="RadioGroup1" value="male" id="RadioGroup1_0" />
+          Male
+        </label>
+        <br />
+        <label>
+          <input type="radio" name="RadioGroup1" value="female" id="RadioGroup1_1" />
+          Female
+        </label>
+        <br />
+        <label>
+          <input type="radio" name="RadioGroup1" value="others" id="RadioGroup1_2" />
+          Others
+        </label>
+        <br />
+      </td>
+    </tr>
+    <tr>
+      <th>DOB</th>
+      <td>
+        <input type="date" name="textfield5" id="textfield5" class="form-control" required />
+      </td>
+    </tr>
+    <tr>
+      <th>Photo</th>
+      <td>
+        <input type="file" name="fileField" id="fileField" class="form-control" required />
+      </td>
+    </tr>
+    <tr>
+      <th>Experience</th>
+      <td>
+        <input type="text" name="textfield6" id="textfield6" class="form-control" required pattern="[A-Za-z0-9\s]+" title="Only letters, numbers, and spaces are allowed for experience description" />
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <div align="center">
+          <input type="submit" name="button" id="button" value="Submit" class="btn btn-info" />
+        </div>
+      </td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Untitled Document</title>
+</head>
+{% extends "admin/homeindex.html" %}
+
+{% block body %}
+    <body>
+    <form id="form1" name="form1" method="post" action="/myapp/admin_editservicepost/">
+        {% csrf_token %}
+        <table class="table table-bordered">
+            <input type="hidden" name="sid" value="{{ data.id }}">
+            <tr>
+                <th>Plan</th>
+                <td>
+                    <select name="select" id="select" class="form-control">
+                        <option value="cardio" {% if data.Splan == "cardio" %} selected {% endif %}>cardio</option>
+                        <option value="weightloss"{% if data.Splan == "weightloss" %} selected {% endif %} >weightloss
+                        </option>
+                        <option value="muscle building" {% if data.Splan == "muscle building" %} selected {% endif %}>
+                            muscle building
+                        </option>
+                        <option value="strength training" {% if data.Splan == "strength training" %}
+                                selected {% endif %}>strength training
+                        </option>
+
+                    </select></td>
+            </tr>
+
+            <tr>
+                <th>Amount</th>
+                <td><input type="number" name="nbr" class="form-control" required pattern="[0-9]" value="{{ data.amount }}"></td>
+            </tr>
+
+            <tr>
+                <th>Duration (M)</th>
+                <td><input type="number" name="dur" class="form-control" required pattern="[0-9]{2}" value="{{ data.duration }}"></td>
+            </tr>
+
+
+            <tr>
+                <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Submit" class="btn btn-info" /></td>
+            </tr>
+        </table>
+    </form>
+    </body>
+{% endblock %}
+</html>
